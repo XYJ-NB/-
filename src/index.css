@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+
+  --color-glass-bg: rgba(255, 255, 255, 0.45);
+  --color-glass-border: rgba(255, 255, 255, 0.3);
+  
+  --color-rose-primary: #FF6B95;
+  --color-rose-gradient-start: #FF8EAA;
+  --color-rose-gradient-end: #FF6B95;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-[#4A4A4A] min-h-screen m-0 p-0;
+    background-color: #FDF2F5;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(343, 100%, 94%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(180, 100%, 96%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(35, 100%, 92%, 1) 0, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(280, 100%, 95%, 1) 0, transparent 50%);
+  }
+}
+
+.glass-panel {
+  @apply bg-glass-bg border border-glass-border rounded-[24px] shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  backdrop-filter: blur(16px);
+}
+
+.btn-primary {
+  @apply text-white rounded-[12px] transition-all duration-200 border-none shadow-[0_4px_12px_rgba(255,107,149,0.3)] active:scale-95 cursor-pointer;
+  background: linear-gradient(135deg, var(--color-rose-gradient-start) 0%, var(--color-rose-gradient-end) 100%);
+}
+
+.btn-secondary {
+  @apply bg-white/80 text-rose-primary border border-[#FFC2D1] rounded-[12px] transition-all duration-200 active:scale-95 cursor-pointer;
+}
+
+.guest-pill {
+  @apply bg-white border border-rose-primary/10 rounded-full shadow-[0_2px_6px_rgba(0,0,0,0.05)] cursor-grab active:cursor-grabbing;
+}
+
